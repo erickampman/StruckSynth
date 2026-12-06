@@ -1,7 +1,7 @@
 {
   "app": { "name": "StruckSynth", "version": "1.0.0" },
   "plugin": { "format": "clap", "id": "com.unlikelyware.strucksynth" },
-  "meta": { "author": "unlikelyware", "name": "Gong" },
+  "meta": { "author": "unlikelyware", "name": "Whale Song" },
   "schema": "strucksynth.preset",
   "schemaVersion": 1,
   "state": {
@@ -9,7 +9,7 @@
       "Global": {
         "voiceMode": "1",
         "glide": "0.010000",
-        "level": "0.160000",
+        "level": "0.128000",
         "spread": "0.900000"
       },
       "Strike": {
@@ -30,7 +30,7 @@
         "dampBellCentre": "3.000000",
         "dampBellWidth": "1.500000",
         "strikePosition": "0.350000",
-        "brightness": "0.200000"
+        "brightness": "0.040000"
       },
       "Expression": {
         "pressToDecay": "0.000000",

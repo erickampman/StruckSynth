@@ -79,7 +79,7 @@ The display at the top left draws the current object's modes as bars:
 - **Across:** each mode's frequency, on a logarithmic scale, so octaves are equal widths.
 - **Height:** how long that mode rings, relative to the longest. A taller, more opaque bar outlasts a shorter, fainter one.
 
-It's drawn for a nominal C3 (moved by **Pitch**), and redraws whenever **Material**, **Modes**, **Stretch**, **Pitch**, **Decay**, **Damp** or the **Bell** knobs change. It's a picture of the decays, not of loudness: **Strike Pos** and **Brightness** change how loud each mode is, which it doesn't show. It holds no controls.
+It's drawn for a nominal C3 (moved by **Pitch**), and redraws whenever **Material**, **Modes**, **Stretch**, **Pitch**, **Decay**, **Damp** or the **Bell** knobs change. It's a picture of the decays, not of loudness: **Strike Pos**, **Brightness** and **Bell Amt** change how loud each mode is, which it doesn't show. It holds no controls.
 :::
 
 ::: {.callout .callout-note .card}
@@ -151,7 +151,7 @@ The other fourteen are **generated series**: mathematical sets of ratios that do
 How long the object rings, and which modes die first.
 - **Decay** (20 ms to 60 s, default 2.00 s): the T60 of the lowest mode, the time it takes to fall by 60 dB. This is the length of the note.
 - **Damp** (0–3, default 0.90): how much faster the upper modes die than the lowest. Each mode's decay is Decay × ratio^−Damp, where ratio is its frequency over the fundamental's. At **0** every mode rings as long as the lowest, like metal; around **2** the upper modes die quickly, like wood.
-- **Bell Amt** (−4 to +4 oct, default 0): adds a bump to the decay curve, so a band of modes rings longer (positive) or shorter (negative) than Damp alone gives. It's in octaves of decay time: +2 rings 4× longer at the band's centre, −2 4× shorter. **0** turns the bump off.
+- **Bell Amt** (−4 to +4 oct, default 0): adds a bump to the decay curve, so a band of modes rings longer (positive) or shorter (negative) than Damp alone gives. It's in octaves of decay time: +2 rings 4× longer at the band's centre, −2 4× shorter. The band's level goes with it, 3 dB per octave: +2 is also 6 dB louder at the centre, −2 6 dB quieter, so the band stands out from the rest. **0** turns the bump off.
 - **Bell Ctr** (0–7 oct, default 2.00): the centre of that band, in octaves above the fundamental.
 - **Bell Wid** (0.1–4 oct, default 0.40): the width of the band, in octaves.
 
@@ -266,7 +266,7 @@ The **Preset** menu at the top right holds the factory presets, in alphabetical 
 | Glass Bell | Bell, 48 modes | 8 s | Hard strike, very little damping: long and bright |
 | Init | Bar, 64 modes | 2 s | The default patch |
 | Marimba | Tuned Bar, 24 modes | 0.7 s | Heavy damping, a little dark |
-| Tine EP | Tine, 32 modes | 3 s | A bell bump (+1 oct at 3 oct up) for an electric-piano shimmer |
+| Tine EP | Tine, 32 modes | 3 s | A bell dip (−2.5 oct) on the tine's out-of-tune second mode, leaving a clean, round tone |
 | Wood Block | Closed Tube, 12 modes, an octave up | 0.12 s | Very hard strike, heavy damping: a short knock |
 
 - **Choosing a preset sets every sound parameter**, Voices and the Expression knobs included. It leaves the **MPE** switch alone.

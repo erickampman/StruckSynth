@@ -26,9 +26,9 @@
         "stretch": "9",
         "decayT60": "3.000000",
         "dampTilt": "0.700000",
-        "dampBellAmount": "1.000000",
-        "dampBellCentre": "3.000000",
-        "dampBellWidth": "0.600000",
+        "dampBellAmount": "-2.500000",
+        "dampBellCentre": "2.650000",
+        "dampBellWidth": "0.400000",
         "strikePosition": "0.250000",
         "brightness": "0.100000"
       },

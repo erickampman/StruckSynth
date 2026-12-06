@@ -55,7 +55,10 @@ public:
     // that makes a BAND of modes ring longer (positive) or shorter (negative)
     // than the ratio^(-tilt) law alone would give. Amount is in octaves of
     // decay time, so +2 is 4x longer at the centre and -2 is 4x shorter.
-    // Amount 0 disables it entirely and costs nothing.
+    // The band's level follows the decay, 3 dB per octave of it (+2 is also
+    // +6 dB at the centre), applied after energy normalisation so it lifts or
+    // sinks the band without moving the rest. Amount 0 disables it entirely
+    // and costs nothing.
     //
     // Physically readable in both directions: a band that radiates efficiently
     // loses energy faster, and a band that couples poorly to the radiator

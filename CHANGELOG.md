@@ -8,9 +8,16 @@ All notable changes to StruckSynth. Versions follow the git tags; the format is
 ### Added
 
 - Sixteen factory presets, for 21 in all: Vibraphone, Xylophone, Glockenspiel, Chimes, Kalimba,
-  Steel Pan, Harp Pluck, Hammered Piano, Tom Drum, Gong, Singing Bowl, Golden Shimmer, Breathy Pipe,
-  Wooden Crate, Mono Bass Pluck and Octave Organ Bell. Hammered Piano, Singing Bowl, Golden Shimmer
-  and Breathy Pipe respond to pressure or timbre (CC74).
+  Steel Pan, Harp Pluck, Hammered Piano, Tom Drum, Whale Song, Singing Bowl, Golden Shimmer,
+  Breathy Pipe, Wooden Crate, Mono Bass Pluck and Octave Organ Bell. Hammered Piano, Singing Bowl,
+  Golden Shimmer and Breathy Pipe respond to pressure or timbre (CC74).
+
+### Changed
+
+- Bell Amt changes the band's level as well as its decay, 3 dB per octave of decay (+2 is 6 dB
+  louder at the band's centre), so the band stands out.
+- Tine EP no longer has a dissonant ring in every note. The tine's second mode, about a minor
+  sixth plus two octaves up and out of tune, now dies within a tenth of a second.
 
 ## [0.9.1] - 2026-11-26
 

@@ -425,8 +425,8 @@ redraws whenever <strong>Material</strong>, <strong>Modes</strong>,
 <strong>Stretch</strong>, <strong>Pitch</strong>,
 <strong>Decay</strong>, <strong>Damp</strong> or the
 <strong>Bell</strong> knobs change. It's a picture of the decays, not of
-loudness: <strong>Strike Pos</strong> and <strong>Brightness</strong>
-change how loud each mode is, which it doesn't show. It holds no
+loudness: <strong>Strike Pos</strong>, <strong>Brightness</strong> and
+<strong>Bell Amt</strong> change how loud each mode is, which it doesn't show. It holds no
 controls.</p>
 </section>
 <section id="strike" class="callout callout-note card">
@@ -659,7 +659,9 @@ around <strong>2</strong> the upper modes die quickly, like wood.</li>
 <li><strong>Bell Amt</strong> (−4 to +4 oct, default 0): adds a bump to
 the decay curve, so a band of modes rings longer (positive) or shorter
 (negative) than Damp alone gives. It's in octaves of decay time: +2
-rings 4× longer at the band's centre, −2 4× shorter. <strong>0</strong>
+rings 4× longer at the band's centre, −2 4× shorter. The band's level
+goes with it, 3 dB per octave: +2 is also 6 dB louder at the centre, −2
+6 dB quieter, so the band stands out from the rest. <strong>0</strong>
 turns the bump off.</li>
 <li><strong>Bell Ctr</strong> (0–7 oct, default 2.00): the centre of
 that band, in octaves above the fundamental.</li>
@@ -896,7 +898,7 @@ presets, in alphabetical order:</p>
 <td>Tine EP</td>
 <td>Tine, 32 modes</td>
 <td>3 s</td>
-<td>A bell bump (+1 oct at 3 oct up) for an electric-piano shimmer</td>
+<td>A bell dip (−2.5 oct) on the tine's out-of-tune second mode, leaving a clean, round tone</td>
 </tr>
 <tr>
 <td>Wood Block</td>

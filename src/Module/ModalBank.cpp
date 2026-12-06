@@ -31,6 +31,12 @@ constexpr double kNyquistMargin = 0.98;
 // every supported sample rate while keeping r*r safely below 1.0 in float.
 constexpr double kMaxPoleRadius = 0.9999995;
 
+// The damp-bell also changes how loud the modes in its band are: this many dB per octave of decay
+// time it adds or removes there. Without it the band's modes, usually quiet upper ones, ring
+// longer but barely stand out. Bell Amount +2 at the centre is then 4x the decay and +6 dB;
+// -2 is a quarter and -6 dB.
+constexpr double kBellLevelDbPerOctave = 3.0;
+
 inline float clampf(float v, float lo, float hi) {
     return std::fmax(lo, std::fmin(hi, v));
 }
@@ -193,6 +199,7 @@ void ModalBank::recomputeIfDirty() {
     // afterwards. Without this, Brightness doubles as a volume control and
     // becomes unusable as a timbral parameter.
     float  amps[kMaxModes];
+    float  bellLevel[kMaxModes];   // the bell's level change per mode, kept out of `energy`
     double energy = 0.0;
 
     for (int i = 0; i < mModeCount; ++i) {
@@ -207,6 +214,7 @@ void ModalBank::recomputeIfDirty() {
         if (freq >= nyquist || freq <= 0.0) {
             mA1[i] = mA2[i] = mGain[i] = 0.0f;
             amps[i] = 0.0f;
+            bellLevel[i] = 1.0f;
             continue;
         }
 
@@ -216,6 +224,7 @@ void ModalBank::recomputeIfDirty() {
         // tilt 0 every mode shares mode 0's T60 (metal), and as tilt rises the
         // upper modes die progressively sooner (wood, skin).
         double t60 = (double)mDecayT60 * (double)m.damp * std::pow(ratio, -(double)mDampTilt);
+        bellLevel[i] = 1.0f;
 
         // Optional Gaussian bump on top of the monotonic law. Computed in
         // log2(ratio) so "width" means octaves and the shape is symmetric
@@ -225,7 +234,9 @@ void ModalBank::recomputeIfDirty() {
             const double d   = (oct - (double)mDampBellCentre)
                              / std::max((double)mDampBellWidth, 1.0e-3);
             const double g   = std::exp(-0.5 * d * d);          // 1 at centre, ->0 away
-            t60 *= std::pow(2.0, (double)mDampBellAmount * g);  // octaves of decay time
+            const double bellOctaves = (double)mDampBellAmount * g;
+            t60 *= std::pow(2.0, bellOctaves);                  // octaves of decay time
+            bellLevel[i] = (float)std::pow(10.0, kBellLevelDbPerOctave * bellOctaves / 20.0);
         }
 
         t60 = std::max(t60, 1.0e-4);
@@ -266,7 +277,9 @@ void ModalBank::recomputeIfDirty() {
         // That is what makes the table's `amp` field mean what it says.
         const double freq = (double)modeFrequency(i);
         const double w    = 2.0 * M_PI * freq / mSampleRate;
-        mGain[i] = (float)((double)amps[i] * norm * std::sin(w));
+        // The bell's level change comes after the normalisation, so it raises or lowers its band
+        // rather than moving every other mode the opposite way.
+        mGain[i] = (float)((double)amps[i] * norm * (double)bellLevel[i] * std::sin(w));
 
         // Equal-power pan, modes distributed across the field by index.
         // Decorrelating the modes this way costs two multiplies and sounds
