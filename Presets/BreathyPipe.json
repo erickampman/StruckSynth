@@ -1,0 +1,42 @@
+{
+  "app": { "name": "StruckSynth", "version": "1.0.0" },
+  "plugin": { "format": "clap", "id": "com.unlikelyware.strucksynth" },
+  "meta": { "author": "unlikelyware", "name": "Breathy Pipe" },
+  "schema": "strucksynth.preset",
+  "schemaVersion": 1,
+  "state": {
+    "parameterState": {
+      "Global": {
+        "voiceMode": "1",
+        "glide": "0.010000",
+        "level": "2.000000",
+        "spread": "0.300000"
+      },
+      "Strike": {
+        "type": "1",
+        "hardness": "0.600000",
+        "velToLevel": "1.000000",
+        "velToHardness": "0.400000",
+        "contactMode": "0"
+      },
+      "ModalBank": {
+        "pitch": "0.000000",
+        "material": "5",
+        "modeCount": "10",
+        "stretch": "9",
+        "decayT60": "1.200000",
+        "dampTilt": "1.300000",
+        "dampBellAmount": "0.000000",
+        "dampBellCentre": "2.000000",
+        "dampBellWidth": "0.400000",
+        "strikePosition": "0.300000",
+        "brightness": "-0.300000"
+      },
+      "Expression": {
+        "pressToDecay": "1.500000",
+        "timbreToTilt": "0.000000",
+        "timbreToPos": "0.000000"
+      }
+    }
+  }
+}

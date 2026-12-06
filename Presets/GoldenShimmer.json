@@ -1,0 +1,42 @@
+{
+  "app": { "name": "StruckSynth", "version": "1.0.0" },
+  "plugin": { "format": "clap", "id": "com.unlikelyware.strucksynth" },
+  "meta": { "author": "unlikelyware", "name": "Golden Shimmer" },
+  "schema": "strucksynth.preset",
+  "schemaVersion": 1,
+  "state": {
+    "parameterState": {
+      "Global": {
+        "voiceMode": "1",
+        "glide": "0.010000",
+        "level": "1.000000",
+        "spread": "1.000000"
+      },
+      "Strike": {
+        "type": "1",
+        "hardness": "0.850000",
+        "velToLevel": "1.000000",
+        "velToHardness": "0.300000",
+        "contactMode": "0"
+      },
+      "ModalBank": {
+        "pitch": "0.000000",
+        "material": "19",
+        "modeCount": "10",
+        "stretch": "9",
+        "decayT60": "20.000000",
+        "dampTilt": "0.100000",
+        "dampBellAmount": "0.000000",
+        "dampBellCentre": "2.000000",
+        "dampBellWidth": "0.400000",
+        "strikePosition": "0.370000",
+        "brightness": "0.300000"
+      },
+      "Expression": {
+        "pressToDecay": "0.000000",
+        "timbreToTilt": "1.500000",
+        "timbreToPos": "0.000000"
+      }
+    }
+  }
+}

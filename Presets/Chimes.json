@@ -1,0 +1,42 @@
+{
+  "app": { "name": "StruckSynth", "version": "1.0.0" },
+  "plugin": { "format": "clap", "id": "com.unlikelyware.strucksynth" },
+  "meta": { "author": "unlikelyware", "name": "Chimes" },
+  "schema": "strucksynth.preset",
+  "schemaVersion": 1,
+  "state": {
+    "parameterState": {
+      "Global": {
+        "voiceMode": "1",
+        "glide": "0.010000",
+        "level": "0.400000",
+        "spread": "0.750000"
+      },
+      "Strike": {
+        "type": "0",
+        "hardness": "0.120000",
+        "velToLevel": "1.000000",
+        "velToHardness": "0.500000",
+        "contactMode": "0"
+      },
+      "ModalBank": {
+        "pitch": "1.000000",
+        "material": "1",
+        "modeCount": "8",
+        "stretch": "9",
+        "decayT60": "10.000000",
+        "dampTilt": "0.150000",
+        "dampBellAmount": "0.000000",
+        "dampBellCentre": "2.000000",
+        "dampBellWidth": "0.400000",
+        "strikePosition": "0.300000",
+        "brightness": "0.100000"
+      },
+      "Expression": {
+        "pressToDecay": "0.000000",
+        "timbreToTilt": "0.000000",
+        "timbreToPos": "0.000000"
+      }
+    }
+  }
+}

@@ -5,6 +5,13 @@ All notable changes to StruckSynth. Versions follow the git tags; the format is
 
 ## [Unreleased]
 
+### Added
+
+- Sixteen factory presets, for 21 in all: Vibraphone, Xylophone, Glockenspiel, Chimes, Kalimba,
+  Steel Pan, Harp Pluck, Hammered Piano, Tom Drum, Gong, Singing Bowl, Golden Shimmer, Breathy Pipe,
+  Wooden Crate, Mono Bass Pluck and Octave Organ Bell. Hammered Piano, Singing Bowl, Golden Shimmer
+  and Breathy Pipe respond to pressure or timbre (CC74).
+
 ## [0.9.1] - 2026-11-26
 
 ### Added

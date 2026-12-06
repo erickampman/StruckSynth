@@ -1,0 +1,42 @@
+{
+  "app": { "name": "StruckSynth", "version": "1.0.0" },
+  "plugin": { "format": "clap", "id": "com.unlikelyware.strucksynth" },
+  "meta": { "author": "unlikelyware", "name": "Xylophone" },
+  "schema": "strucksynth.preset",
+  "schemaVersion": 1,
+  "state": {
+    "parameterState": {
+      "Global": {
+        "voiceMode": "1",
+        "glide": "0.010000",
+        "level": "0.600000",
+        "spread": "0.300000"
+      },
+      "Strike": {
+        "type": "0",
+        "hardness": "0.080000",
+        "velToLevel": "1.000000",
+        "velToHardness": "0.500000",
+        "contactMode": "0"
+      },
+      "ModalBank": {
+        "pitch": "1.000000",
+        "material": "2",
+        "modeCount": "6",
+        "stretch": "9",
+        "decayT60": "0.450000",
+        "dampTilt": "1.300000",
+        "dampBellAmount": "0.000000",
+        "dampBellCentre": "2.000000",
+        "dampBellWidth": "0.400000",
+        "strikePosition": "0.180000",
+        "brightness": "0.100000"
+      },
+      "Expression": {
+        "pressToDecay": "0.000000",
+        "timbreToTilt": "0.000000",
+        "timbreToPos": "0.000000"
+      }
+    }
+  }
+}
