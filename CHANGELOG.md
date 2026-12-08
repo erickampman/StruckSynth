@@ -5,6 +5,8 @@ All notable changes to StruckSynth. Versions follow the git tags; the format is
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-08
+
 ### Added
 
 - Sixteen factory presets, for 21 in all: Vibraphone, Xylophone, Glockenspiel, Chimes, Kalimba,
