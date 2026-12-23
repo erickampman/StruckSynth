@@ -36,6 +36,7 @@
 #include "GroupBox.hpp"
 #include "HeaderButton.hpp"
 #include "HelpButton.hpp"
+#include "uw/dgl/VersionText.hpp"   // uw-core: the version in the header
 #include "Knob.hpp"
 #include "Logo.hpp"
 #include "PopupMenu.hpp"
@@ -499,6 +500,12 @@ protected:
             text(fTitleX, 20 * s, "StruckSynth", nullptr);
             fillColor(Color(150, 154, 162)); fontSize(12 * s);
             text(fTitleX + 132 * s, 22 * s, "modal synthesis", nullptr);
+            // The version (uw-core's cmake/UwVersion.cmake), after the subtitle and before the
+            // header's buttons: a dev build shows its commit.
+            const float versionLimit = static_cast<float>(fSaveButton->getAbsoluteX()) - 12 * s;
+            DGL_NAMESPACE::uwversion::drawAfter(*this, fTitleX + 132 * s, 22 * s, "modal synthesis",
+                                                "v" STRUCKSYNTH_VERSION_DISPLAY, 11 * s, 10 * s, versionLimit,
+                                                Color(110, 114, 122));
         }
     }
     void onResize(const ResizeEvent& ev) override { UI::onResize(ev); layout(); }
