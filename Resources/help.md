@@ -64,7 +64,7 @@ Each panel has its own colour: steel for Global, amber for Strike, green for Obj
 |---|---|
 | Drag up or down | Change the value. About 200 points of drag covers the whole range. |
 | Control-drag | Ten times finer (Control on the Mac too) |
-| Scroll wheel | One step is 5% of the range; with Control, 0.5% |
+| Scroll wheel | One step is 5% of the range; with Control, 0.5%. Modes and Stretch move by one |
 | Shift-click | Back to the default value |
 | Click a menu | Opens its list; click a choice, or click elsewhere (or press Escape) to close it |
 
