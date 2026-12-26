@@ -51,7 +51,7 @@ The host saves every parameter with its project.
 - **Middle:** **Object** and **Decay**.
 - **Bottom:** **Global**, **Timbre** and **Expression**.
 
-Each panel has its own colour: steel for Global, amber for Strike, green for Object, violet for Decay, copper for Timbre and teal for Expression. Each knob shows its name above it and its value below.
+Each panel has its own colour: steel for Global, amber for Strike, green for Object, violet for Decay, copper for Timbre and teal for Expression. Each knob shows its name above it and its value below, and its ring fills up to the value. On knobs with a setting that does nothing (Pitch, Stretch, Bell Amt, Brightness and the Expression knobs), a small mark on the ring shows where that is, and the ring fills from there.
 
 **Resizing:** drag the host window's corner. The panel keeps its shape (1080 × 640) and scales everything in it; the smallest size is 864 × 512.
 :::

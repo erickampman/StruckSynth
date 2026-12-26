@@ -150,6 +150,11 @@ message(STATUS "${PROJECT_NAME} version (shown): ${STRUCKSYNTH_VERSION_DISPLAY}"
 # Only the editor's file gets it, so a commit (which configures again) rebuilds that file alone.
 set_property(SOURCE src/UI/StruckSynthUI.cpp APPEND PROPERTY COMPILE_DEFINITIONS STRUCKSYNTH_VERSION_DISPLAY="${STRUCKSYNTH_VERSION_DISPLAY}")
 target_include_directories(strucksynth_core PRIVATE "${STRUCKSYNTH_UW_CORE_DIR}/src")
+# uw-ui (git submodule): the editor's widgets, header-only. STRUCKSYNTH_UW_UI_DIR points at another clone.
+# Its README has the knobs' settings (UW_UI_KNOBS and so on); this uses the defaults.
+set(STRUCKSYNTH_UW_UI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/uw-ui" CACHE PATH "uw-ui source")
+add_subdirectory("${STRUCKSYNTH_UW_UI_DIR}" "${CMAKE_BINARY_DIR}/uw-ui" EXCLUDE_FROM_ALL)
+target_link_libraries(strucksynth_core PRIVATE uw::ui)
 
 target_include_directories(strucksynth_core PUBLIC
     src                               # plugin_gui.h (the DSP <-> GUI seam)
@@ -170,10 +175,6 @@ add_dependencies(strucksynth_core generate_presets generate_resources)
 set_source_files_properties(src/UI/StruckSynthUI.cpp "${DPF_ROOT_DIR}/distrho/src/DistrhoUI.cpp"
     PROPERTIES COMPILE_OPTIONS "$<$<CXX_COMPILER_ID:GNU>:-Wno-cpp>")
 dpf__add_plugin_specific_ui_sources(strucksynth_core FALSE)   # macOS: DistrhoUI_macOS.mm
-if(APPLE)
-    # The live Retina scale of the host window (see the file's header comment).
-    target_sources(strucksynth_core PRIVATE src/UI/BackingScale_mac.mm)
-endif()
 # Dev-only JSON patch dumper (keystroke → file); compiled out of release builds.
 if(STRUCKSYNTH_PRESET_DUMP)
     target_compile_definitions(strucksynth_core PRIVATE STRUCKSYNTH_PRESET_DUMP=1)
