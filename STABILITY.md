@@ -6,7 +6,8 @@ conditions, and what is planned about it. Reviewed 2026-12-27 at `2d084c4`. The 
 
 ## Summary
 
-- **Can become unstable: yes.** The modal bank's lowest modes can have a pole outside the circle.
+- **Fixed 2026-12-27:** the modal bank can no longer run away, and a NaN no longer stays in the output stage.
+- **Up to 0.9.5 it can become unstable.** The modal bank's lowest modes can have a pole outside the circle.
 - Measured: note 0, Pitch -4, T60 20 s, first material: NaN 8.1 s after the note at 48 kHz and 2.0 s at 192 kHz.
 - Factory presets are safe at 44.1 and 48 kHz. **MonoBassPluck** (notes up to 3, 96 kHz) and **WhaleSong** (notes up to
   16, 192 kHz) each have at least one unstable note.
@@ -16,7 +17,16 @@ conditions, and what is planned about it. Reviewed 2026-12-27 at `2d084c4`. The 
 grows although every fixed setting is stable. "Measured" means the project's own source was compiled and run;
 "by reading" means it was not.
 
-## The modal bank at very low frequencies
+## The modal bank at very low frequencies (fixed)
+
+**Fixed 2026-12-27.** The coefficients and the state are now `double`. The design radius is capped at 0.9999995,
+which keeps `1 - a1 - a2` at 2.5e-13 or more at any frequency, hundreds of times what rounding a `double` can move
+it, so no setting, note or preset can put a pole on or outside the circle. `test/pm_stability_test.cpp` sweeps
+0.1 to 40 Hz, and the same seven octaves lower, at the four rates below. The cost is about 30% more in the bank:
+0.14% of a core instead of 0.11% for 64 modes at 48 kHz (Apple silicon). Ordinary notes keep their level. Rounding
+had also put low modes very slightly out of tune, so a long render drifts apart from the old one in phase.
+
+What follows describes the `float` bank, up to 0.9.5.
 
 `src/Module/ModalBank.cpp` runs each mode as `y = g*x + a1*y1 + a2*y2`, with `a1 = 2 r cos(w)` and
 `a2 = -r*r`. The design radius `r` is below 1, but the coefficients are stored as `float`. At a very low `w` the
@@ -48,7 +58,11 @@ note with an unstable mode was:
 A mode that is only slightly outside can also hold the output at full scale without reaching NaN: note 24, Pitch -4,
 material index 3, 192 kHz did so for the whole 20 s.
 
-## NaN stays in the output stage
+## NaN stays in the output stage (fixed)
+
+**Fixed 2026-12-27.** The output stage turns a non-finite sample into silence and empties its DC blocker, and it has
+a reset procedure that does the same. `ModalBank` clears a NaN from its state at the end of each block, so one bad sample
+costs a block rather than the instrument. What follows describes 0.9.5.
 
 `src/Module/FinalModule.cpp` has a DC blocker (stable, pole about 10 Hz) and a limiter. The limiter bounds
 large values, but NaN passes through it. The DC blocker comes first and keeps what it is given: an infinity turns
@@ -68,25 +82,13 @@ bend and glide, so ordinary playing gives a level change rather than a runaway.
 
 | Part | Verdict | Why |
 |---|---|---|
-| Modal bank modes | **Unstable at very low frequencies** | `float` coefficients; see above |
+| Modal bank modes | Stable since 2026-12-27 | `double` coefficients and state; see above |
 | Modal bank under pitch moves | Level jumps | State isn't rescaled on a retune |
-| Final DC blocker and limiter | Stable, but keeps NaN | See above |
+| Final DC blocker and limiter | Stable; clears NaN since 2026-12-27 | See above |
 | Slew limiters | Stable | Bounded steps toward the target. They recover after a NaN input |
 | Low-pass (`LPFilterModule`) | Not in the signal path | Instantiated, but `buildDefaultPatch()` never connects it. This copy applies Q to both stages, so it would thump harder than the other synths' if it were connected |
 
-## Fixes proposed
-
-1. `ModalBank`: hold `mA1`, `mA2`, `mY1` and `mY2` in `double`. In a scratch copy this left no pole on or outside the circle over the same sweep at 44.1, 48, 96 and 192 kHz. Measure the CPU cost and compare the presets by ear.
-2. `FinalModule`: treat a non-finite input as 0 and clear the DC blocker's state; add a reset procedure that clears it too.
-3. `ModalBank`: carry each ringing mode's amplitude and phase over a retune, as StruckKit's `retuneState()` does.
-
-## Unit tests proposed
-
-1. Poles: for 0.1 to 40 Hz, T60 0.05 to 60 s, at 44.1, 48, 96 and 192 kHz, every `ModalBank` mode has both poles strictly inside the circle.
-2. Long ring: note 0, Pitch -4, T60 20 s, for 12 s at 48 kHz and 4 s at 192 kHz stays finite and ends quieter than it began.
-3. Factory presets: every note of every preset has only stable modes at 48, 96 and 192 kHz.
-4. Non-finite input: feed `FinalModule` NaN and infinity, then a sine; the output is finite throughout and the sine comes back.
-5. Retune: a ringing mode moved down two octaves, and one under vibrato, never exceeds its struck level by more than a set margin.
+Fixes, tests and what is still open: the "Stability" section of [MILESTONES.md](MILESTONES.md).
 
 ## Limits of this review
 
