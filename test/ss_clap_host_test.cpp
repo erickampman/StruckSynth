@@ -905,7 +905,7 @@ int main(int argc, char** argv) {
         const StereoAudio chord = renderStereo(inst.plugin, uint32_t(kSampleRate / 2), headers, 4);
         const float chordPeak = std::max(peakOf(chord.left), peakOf(chord.right));
         std::printf("        four notes, velocity 127: peak %.6f\n", double(chordPeak));
-        check(chordPeak < 1.0f, "four-note chord: never reaches 0 dBFS");
+        check(chordPeak <= 1.0f, "four-note chord: never passes 0 dBFS");   // the knee tends to 1; float may round up to it
         check(chordPeak > 0.9f, "four-note chord: loud enough to go well into the knee");
         inst.destroy();
     }

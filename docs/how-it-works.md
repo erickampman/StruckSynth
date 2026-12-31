@@ -30,11 +30,12 @@ note-off.
 - **Presets**: factory presets in `Presets/*.json`, baked into the plugin at build time.
 
 **Output.** The voices are summed, then a fixed output trim of +7.0 dB (`kOutputTrim` in
-`src/plugin.cpp`), after Master, brings StruckSynth to the level the synths share: about −18 dBFS
-RMS over the loudest 400 ms of the default patch's middle C at velocity 100. A soft knee follows
-(`softKnee`, as in StruckRoom): linear below 0.7 (−3.1 dBFS), then a tanh curve toward 1, so a
-chord's lined-up strike transients are rounded off under 0 dBFS. A single note at velocity 100 peaks
-at −6.3 dBFS and is untouched; tight chords still push into the knee (MILESTONES.md, M4).
+`src/plugin.cpp`), after Master, brings StruckSynth to about the level the synths share. It was set
+with the old default patch, at −18 dBFS RMS over the loudest 400 ms of middle C at velocity 100. The
+default patch is louder now, about −13, on purpose: it's the first sound people hear. A soft knee
+follows (`softKnee`, as in StruckRoom): linear below 0.7 (−3.1 dBFS), then a tanh curve toward 1, so a
+chord's lined-up strike transients are rounded off and never pass 0 dBFS. A single note of the default
+patch at velocity 100 peaks at −3.8 dBFS and is untouched; tight chords push well into it (MILESTONES.md, M4).
 
 MIDI notes are sample-accurate: `process()` splits rendering at each event's frame offset.
 Parameter changes are applied per host block, and the note port advertises (and prefers) the MIDI

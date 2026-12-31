@@ -12,13 +12,21 @@ All notable changes to StruckSynth. Versions follow the git tags; the format is
   from the value that does nothing, which has a small mark.
 - Modes and Stretch turn in whole steps, and a click of the wheel is one step. Stretch has a tick at each.
 - **Hardness turns up for a harder mallet**: 1 is now the hardest, brightest strike and 0 the
-  softest, the other way up from before. The default is 0.70, the same sound as the old 0.30.
-  Factory presets, saved patches and host projects from before load sounding as they did; host
-  automation of Hardness recorded before this plays inverted.
-- The output is 7.0 dB louder, so the synths play at about the same level: about −18 dBFS RMS for
-  the default patch's middle C at velocity 100. Presets and saved projects come out 7.0 dB louder
-  too. A soft knee on the output rounds off a loud chord's strikes, so it never passes 0 dBFS;
-  single notes stay below it, untouched.
+  softest, the other way up from before. Saved patches and host projects from before load sounding
+  as they did; host automation of Hardness recorded before this plays inverted.
+- **StruckSynth opens on a fuller sound.** Init, the default patch, is now a struck string, bright and
+  wide, with a 6-second decay. It was a metal bar that thinned to a single tone within half a second.
+  The defaults of Level, Spread, Hardness (0.92), Material, Decay, Damp, Strike Pos and Brightness
+  follow it. Projects and saved patches keep the values they were saved with.
+- **Harder mallets in 16 more factory presets**: their strikes were so soft that the upper partials
+  hardly sounded, least of all when played gently.
+- **Eleven quiet factory presets are louder**, by 2 to 7 dB: Wooden Crate, Tom Drum, Whale Song,
+  Xylophone, Marimba, Hammered Piano, Steel Pan, Octave Organ Bell, Singing Bowl, Kalimba and
+  Vibraphone. A firm note on some of them now reaches the output's soft knee.
+- The output is 7.0 dB louder, so the synths play at about the same level. It was set with the old
+  Init; the new one is a few dB louder. Presets and saved projects come out 7.0 dB louder too. A soft
+  knee on the output rounds off a loud chord's strikes, so it never passes 0 dBFS; a single note of
+  Init at velocity 100 stays below it, untouched.
 
 ### Fixed
 

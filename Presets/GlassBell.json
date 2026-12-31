@@ -9,12 +9,12 @@
       "Global": {
         "voiceMode": "1",
         "glide": "0.010000",
-        "level": "0.450000",
+        "level": "0.440000",
         "spread": "0.600000"
       },
       "Strike": {
         "type": "0",
-        "hardness": "0.850000",
+        "hardness": "0.940000",
         "velToLevel": "1.000000",
         "velToHardness": "0.600000",
         "contactMode": "0"
