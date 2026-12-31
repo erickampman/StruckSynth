@@ -46,6 +46,11 @@
 ## M4: Later
 - [x] Pitch 7.25 as persistent per-key tuning table (CLAP tuning stays per-note)
 - [x] Move onto the DPF fork (erickampman/DPF) with own DGL_NAMESPACE (2026-10-23)
+- [ ] Tight chords push into the output's soft knee (2026-12-31): notes close in pitch strike in phase, so their attack
+      spikes add up almost fully and the knee rounds off a taller peak; wider chords sum less. Since the output trim
+      (+7.0 dB, for the shared -18 dBFS level), a four-note Init chord at velocity 100 reaches about 0 dBFS through the
+      knee. After the preview: tame the spikes before the voices are summed (a gentler strike onset, or a soft
+      per-voice ceiling like StruckGaussian's), then check tight chords by ear
 
 ## Experiment: mode cloud (2026-10-25)
 - [x] `tools/cloudlab`: offline renderer, the object's modes drawn from a Gaussian (log2 ratio ~ Normal(mean, sigma)
