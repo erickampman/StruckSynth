@@ -17,7 +17,8 @@ All notable changes to StruckSynth. Versions follow the git tags; the format is
   automation of Hardness recorded before this plays inverted.
 - The output is 7.0 dB louder, so the synths play at about the same level: about -18 dBFS RMS for
   the default patch's middle C at velocity 100. Presets and saved projects come out 7.0 dB louder
-  too. Loud chords can now pass 0 dBFS; turn Level down if they clip.
+  too. A soft knee on the output rounds off a loud chord's strikes, so it never passes 0 dBFS;
+  single notes stay below it, untouched.
 
 ### Fixed
 

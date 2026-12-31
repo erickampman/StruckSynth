@@ -893,6 +893,34 @@ int main(int argc, char** argv) {
         check(hz > 0.0, "MIDI 1.0 dialect reaches the engine");
     }
 
+    // The output's soft knee: a struck chord lines up its strike transients, which with the output
+    // trim went past full scale. The Init patch (the defaults), four notes at full velocity.
+    std::printf("Chords stay under full scale:\n");
+    {
+        Instance inst;
+        check(inst.create(lib), "plugin instance created (chord)");
+        clap_event_midi_t notes[4] = { makeMidi1(0x90, 60, 127), makeMidi1(0x90, 64, 127),
+                                       makeMidi1(0x90, 67, 127), makeMidi1(0x90, 72, 127) };
+        const clap_event_header_t* headers[4] = { &notes[0].header, &notes[1].header, &notes[2].header, &notes[3].header };
+        const StereoAudio chord = renderStereo(inst.plugin, uint32_t(kSampleRate / 2), headers, 4);
+        const float chordPeak = std::max(peakOf(chord.left), peakOf(chord.right));
+        std::printf("        four notes, velocity 127: peak %.6f\n", double(chordPeak));
+        check(chordPeak < 1.0f, "four-note chord: never reaches 0 dBFS");
+        check(chordPeak > 0.9f, "four-note chord: loud enough to go well into the knee");
+        inst.destroy();
+    }
+    {
+        Instance inst;
+        check(inst.create(lib), "plugin instance created (one note)");
+        clap_event_midi_t note = makeMidi1(0x90, 60, 100);
+        const clap_event_header_t* headers[] = { &note.header };
+        const StereoAudio one = renderStereo(inst.plugin, uint32_t(kSampleRate / 2), headers, 1);
+        const float peak = std::max(peakOf(one.left), peakOf(one.right));
+        std::printf("        one note, velocity 100: peak %.6f\n", double(peak));
+        check(peak < 0.7f, "one note at velocity 100 stays below the knee, untouched");
+        inst.destroy();
+    }
+
     if (lib.handle != nullptr) {
         lib.entry->deinit();
         dlclose(lib.handle);

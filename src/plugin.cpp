@@ -484,6 +484,25 @@ void plug_on_main_thread(const clap_plugin_t* plugin) {
     }
 }
 
+// ---------------------------------------------------------------------------------------------
+// Output safety
+// ---------------------------------------------------------------------------------------------
+
+// Each voice is clamped at full scale by the engine's Final stage, but the voices are summed after
+// it, and a struck chord lines up its strike transients: with the output trim, a four-note chord of
+// the Init patch peaked near +4 dBFS. Linear below kKnee (-3.1 dBFS, above a single note's peak),
+// then a tanh curve that approaches 1, so those spikes are rounded off instead of being hard-clipped
+// by the host. The same curve as StruckRoom's.
+constexpr float kKnee = 0.7f;
+
+void softKnee(float* buffer, uint32_t frames) {
+    for (uint32_t i = 0; i < frames; ++i) {
+        const float x = buffer[i], a = std::fabs(x);
+        if (a > kKnee)
+            buffer[i] = std::copysign(kKnee + (1.0f - kKnee) * std::tanh((a - kKnee) / (1.0f - kKnee)), x);
+    }
+}
+
 // Output trim, +7.0 dB: brings the synths to about the same loudness, -18 dBFS RMS over the
 // loudest 400 ms of the default patch's middle C at velocity 100 (it measured -25.0).
 // After Master, so presets and saved projects move with it.
@@ -551,6 +570,8 @@ clap_process_status plug_process(const clap_plugin_t* plugin, const clap_process
 
     for (; nextEvent < numEvents; ++nextEvent) processEvent(p, in->get(in, nextEvent));
     applyOutputTrim(left, right, frames);
+    softKnee(left, frames);    // after the trim, which can push a chord's strikes past full scale
+    softKnee(right, frames);
 
     return CLAP_PROCESS_CONTINUE;
 }
