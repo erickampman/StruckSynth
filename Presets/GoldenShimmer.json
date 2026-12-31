@@ -3,7 +3,7 @@
   "plugin": { "format": "clap", "id": "com.unlikelyware.strucksynth" },
   "meta": { "author": "unlikelyware", "name": "Golden Shimmer" },
   "schema": "strucksynth.preset",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "state": {
     "parameterState": {
       "Global": {
@@ -14,7 +14,7 @@
       },
       "Strike": {
         "type": "1",
-        "hardness": "0.850000",
+        "hardness": "0.150000",
         "velToLevel": "1.000000",
         "velToHardness": "0.300000",
         "contactMode": "0"
