@@ -22,9 +22,9 @@ All notable changes to StruckSynth. Versions follow the git tags; the format is
   hardly sounded, least of all when played gently.
 - **Eleven quiet factory presets are louder**, by 2 to 7 dB: Wooden Crate, Tom Drum, Whale Song,
   Xylophone, Marimba, Hammered Piano, Steel Pan, Octave Organ Bell, Singing Bowl, Kalimba and
-  Vibraphone. A firm note on some of them now reaches the output's soft knee.
-- The output is 7.0 dB louder, so the synths play at about the same level. It was set with the old
-  Init; the new one is a few dB louder. Presets and saved projects come out 7.0 dB louder too. A soft
+  Vibraphone.
+- The output is 1.0 dB louder, nearer the other synths' level; it stays 4 dB under theirs to leave room
+  for chords. The new Init is a few dB louder than the old one. Presets and saved projects come out 1.0 dB louder too. A soft
   knee on the output rounds off a loud chord's strikes, so it never passes 0 dBFS; a single note of
   Init at velocity 100 stays below it, untouched.
 
